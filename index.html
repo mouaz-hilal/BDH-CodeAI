@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرسة بدر الدين الحسني — اختبار الفهم البرمجي (Code.org Express 2022)</title>
+<style>
+  :root {
+    --code-teal: #00adbc;
+    --code-teal-dark: #008a96;
+    --code-purple: #7665a0;
+    --code-purple-dark: #5e4e85;
+    --code-orange: #ffa400;
+    --code-orange-dark: #d98a00;
+    --code-blue: #0094ca;
+    --code-blue-dark: #00729c;
+    --code-pink: #e81e63;
+    --code-pink-dark: #b8144c;
+    --code-cond: #00897b;
+    --code-cond-dark: #00695c;
+    --code-func: #2e7d32;
+    --code-func-dark: #1b5e20;
+    --code-func-call: #43a047;
+    --bg-main: #f2f6f9;
+    --card-bg: #ffffff;
+    --text-dark: #2c3e50;
+    --text-muted: #607d8b;
+    --success: #2ecc71;
+    --success-bg: #eafaf1;
+    --danger: #e74c3c;
+    --danger-bg: #fdedec;
+    --skip: #90a4ae;
+    --skip-dark: #607d8b;
+    --skip-bg: #f4f6f8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background-color: var(--bg-main);
+    background-image: radial-gradient(#d7e3ec 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+  }
+
+  /* ===== Code.org Style Top Header ===== */
+  .topbar {
+    background: linear-gradient(135deg, var(--code-teal) 0%, var(--code-teal-dark) 100%);
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .code-logo {
+    display: grid;
+    grid-template-columns: repeat(2, 16px);
+    grid-template-rows: repeat(2, 16px);
+    gap: 2px;
+    background: #fff;
+    padding: 3px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .code-logo span {
+    background: var(--code-teal-dark);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-family: monospace;
+  }
+
+  .brand-text .school-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff3cd;
+    letter-spacing: 0;
+  }
+
+  .brand-text h1 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .brand-text p {
+    font-size: 0.76rem;
+    opacity: 0.92;
+  }
+
+  /* Code.org Level Bubbles */
+  .level-bubbles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 6px 14px;
+    border-radius: 30px;
+  }
+
+  .bubble {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid #fff;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+  }
+
+  .bubble.active {
+    background: var(--code-orange);
+    border-color: #fff;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 3px rgba(255, 164, 0, 0.4);
+  }
+
+  .bubble.correct {
+    background: var(--success);
+    border-color: #fff;
+  }
+
+  .bubble.wrong {
+    background: var(--danger);
+    border-color: #fff;
+  }
+
+  .bubble.skipped {
+    background: var(--skip-dark);
+    border-color: #cfd8dc;
+    opacity: 0.9;
+  }
+
+  .sound-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+
+  .sound-btn:hover {
+    background: rgba(255,255,255,0.32);
+  }
+
+  /* ===== Main Container ===== */
+  .container {
+    width: 100%;
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 16px 32px;
+    flex: 1;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(30, 58, 95, 0.08);
+    border: 1px solid #e1e9f0;
+    overflow: hidden;
+    animation: fadeIn 0.35s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+
+  .shake {
+    animation: shake 0.35s ease;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* ===== Start Screen ===== */
+  .start-hero {
+    background: linear-gradient(135deg, var(--code-purple) 0%, #584785 100%);
+    color: #fff;
+    padding: 30px 24px;
+    text-align: center;
+  }
+
+  .school-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .start-hero .emoji-badge {
+    font-size: 2.8rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .start-hero h2 {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+  }
+
+  .start-hero p {
+    font-size: 0.96rem;
+    opacity: 0.94;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .start-body {
+    padding: 26px 28px 30px;
+    text-align: center;
+  }
+
+  .topics-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .topic-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .input-group {
+    max-width: 400px;
+    margin: 0 auto 22px;
+    text-align: right;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 800;
+    font-size: 0.94rem;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+  }
+
+  .req-star {
+    color: var(--danger);
+    margin-right: 3px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #cfd8dc;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .input-group input:focus {
+    border-color: var(--code-teal);
+  }
+
+  .input-group input.input-error {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  .name-error-msg {
+    color: var(--danger);
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .name-error-msg.visible {
+    display: block;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 26px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+  }
+
+  .btn-orange {
+    background: var(--code-orange);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--code-orange-dark);
+  }
+
+  .btn-orange:hover {
+    background: #f59c00;
+  }
+
+  .btn-teal {
+    background: var(--code-teal);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--code-teal-dark);
+  }
+
+  .btn-teal:hover {
+    background: #009aa8;
+  }
+
+  .btn-skip {
+    background: #eceff1;
+    color: #455a64;
+    border: 2px solid #cfd8dc;
+    box-shadow: 0 3px 0 #b0bec5;
+    padding: 10px 20px;
+    font-size: 0.92rem;
+  }
+
+  .btn-skip:hover {
+    background: #dfe6e9;
+    color: #263238;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ===== Quiz Question Card ===== */
+  .q-topbar {
+    background: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .q-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .student-chip {
+    background: #e8f4f8;
+    color: var(--code-teal-dark);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .unit-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .q-counter {
+    font-weight: 800;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .q-content {
+    padding: 22px 24px 26px;
+  }
+
+  .q-prompt {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a2a3a;
+    margin-bottom: 16px;
+  }
+
+  /* Workspace Panel (Code.org Blockly Feel) */
+  .workspace {
+    background: #f8fbfd;
+    border: 2px dashed #c5d7e5;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .code-column {
+    flex: 1 1 260px;
+    background: #fff;
+    border: 1px solid #dfe7ef;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  .code-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--code-purple);
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eef2f6;
+    padding-bottom: 4px;
+  }
+
+  /* Blockly Blocks */
+  .blk {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+  }
+
+  .blk-event { background: var(--code-orange); border-bottom: 3px solid var(--code-orange-dark); border-radius: 14px 14px 6px 6px; }
+  .blk-action { background: var(--code-blue); border-bottom: 3px solid var(--code-blue-dark); }
+  .blk-loop { background: var(--code-pink); border-bottom: 3px solid var(--code-pink-dark); }
+  .blk-cond { background: var(--code-cond); border-bottom: 3px solid var(--code-cond-dark); }
+  .blk-func-def { background: var(--code-func); border-bottom: 3px solid var(--code-func-dark); border-radius: 14px 14px 6px 6px; }
+  .blk-func-call { background: var(--code-func-call); border-bottom: 3px solid var(--code-func); }
+
+  .blk-nest {
+    margin-right: 18px;
+    padding-right: 10px;
+    border-right: 4px solid #cfd8dc;
+    margin-bottom: 5px;
+  }
+
+  .nest-event { border-right-color: #ffcc66; }
+  .nest-loop { border-right-color: #f48fb1; }
+  .nest-cond { border-right-color: #80cbc4; }
+  .nest-func { border-right-color: #a5d6a7; }
+
+  /* Q1 4x4 Grid */
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 54px);
+    grid-template-rows: repeat(4, 54px);
+    border: 3px solid #34495e;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    direction: ltr;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  .map-cell {
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    position: relative;
+  }
+
+  .cell-start {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .cell-start .arrow {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .cell-start .lbl {
+    font-size: 0.65rem;
+    direction: rtl;
+  }
+
+  .cell-wall {
+    background: repeating-linear-gradient(
+      0deg,
+      #64748b,
+      #64748b 14px,
+      #cbd5e1 14px,
+      #cbd5e1 16px
+    );
+    color: #fff;
+    font-size: 0.78rem;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+    direction: rtl;
+  }
+
+  .target-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  .dot-a { background: #fef08a; border: 2px solid #ca8a04; color: #854d0e; }
+  .dot-b { background: #bbf7d0; border: 2px solid #16a34a; color: #14532d; }
+  .dot-c { background: #fed7aa; border: 2px solid #ea580c; color: #7c2d12; }
+
+  /* Q4 Bee Tile Strip */
+  .tile-strip {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    border: 2px solid #607d8b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .tile-box {
+    flex: 1 1 110px;
+    padding: 10px 8px;
+    text-align: center;
+    border-left: 1.5px solid #90a4ae;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .tile-box:last-child { border-left: none; }
+  .tile-box small { display: block; font-size: 0.72rem; opacity: 0.8; font-weight: 600; margin-bottom: 2px; }
+  .t-start { background: #e0f2fe; color: #0c4a6e; }
+  .t-flower { background: #fce7f3; color: #9d174d; }
+  .t-honey { background: #fef3c7; color: #92400e; }
+  .t-empty { background: #f1f5f9; color: #475569; }
+
+  /* Options */
+  .options-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: right;
+    background: #fff;
+    border: 2px solid #d5e0ea;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--code-teal);
+    background: #f0fbfc;
+    transform: translateY(-2px);
+  }
+
+  .option-btn .opt-letter {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eef4f8;
+    color: var(--code-teal-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+  }
+
+  .option-btn.is-correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #145a32;
+  }
+
+  .option-btn.is-correct .opt-letter {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .option-btn.is-wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #78281f;
+  }
+
+  .option-btn.is-wrong .opt-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 1.5px solid var(--success);
+    color: #145a32;
+  }
+
+  .feedback-box.err {
+    background: var(--danger-bg);
+    border: 1.5px solid var(--danger);
+    color: #78281f;
+  }
+
+  .feedback-icon {
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .q-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ===== Results Screen ===== */
+  .result-header {
+    background: linear-gradient(135deg, var(--code-teal) 0%, var(--code-purple) 100%);
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .result-student-name {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #fff3cd;
+  }
+
+  .score-ring {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 5px solid #fff;
+    margin: 0 auto 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-ring .score-label {
+    font-size: 0.78rem;
+    opacity: 0.92;
+    font-weight: 700;
+  }
+
+  .score-ring .big-num {
+    font-size: 2.3rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .score-ring .sub-num {
+    font-size: 0.85rem;
+    opacity: 0.92;
+  }
+
+  .result-body {
+    padding: 24px;
+  }
+
+  .review-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #fafcfd;
+  }
+
+  .review-item.r-ok { border-right: 5px solid var(--success); }
+  .review-item.r-err { border-right: 5px solid var(--danger); }
+  .review-item.r-skip { border-right: 5px solid var(--skip-dark); background: var(--skip-bg); }
+
+  .review-q {
+    font-weight: 800;
+    font-size: 0.93rem;
+    margin-bottom: 4px;
+  }
+
+  .review-meta {
+    font-size: 0.86rem;
+    color: #455a64;
+  }
+
+  footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .topbar { justify-content: center; text-align: center; }
+    .options-list { grid-template-columns: 1fr; }
+    .q-content { padding: 16px; }
+    .q-actions { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="code-logo" aria-hidden="true">
+      <span>C</span><span>O</span><span>D</span><span>E</span>
+    </div>
+    <div class="brand-text">
+      <div class="school-name">🏫 مدرسة بدر الدين الحسني</div>
+      <h1>اختبار الفهم والمنطق البرمجي</h1>
+      <p>Code.org — المسار السريع (Express Course 2022)</p>
+    </div>
+  </div>
+
+  <div class="level-bubbles" id="levelBubbles" aria-label="تقدم الأسئلة">
+    <div class="bubble" data-idx="0">1</div>
+    <div class="bubble" data-idx="1">2</div>
+    <div class="bubble" data-idx="2">3</div>
+    <div class="bubble" data-idx="3">4</div>
+    <div class="bubble" data-idx="4">5</div>
+  </div>
+
+  <button class="sound-btn" id="soundToggle" type="button">🔊 الصوت: يعمل</button>
+</header>
+
+<main class="container">
+
+  <!-- ===== START SCREEN ===== -->
+  <section class="card" id="startScreen">
+    <div class="start-hero">
+      <div class="school-pill">🏫 مدرسة بدر الدين الحسني — قسم المعلوماتية والبرمجة</div>
+      <div class="emoji-badge">🧩</div>
+      <h2>أهلاً بك يا بطل البرمجة!</h2>
+      <p>يتكوّن هذا الاختبار من <strong>5 أسئلة اختيار من متعدد</strong> (لكل سؤال علامتان — المجموع النهائي <strong>من 10</strong>) لقياس فهمك الحقيقي للمنطق البرمجي وتتبّع اللبنات.</p>
+    </div>
+    <div class="start-body">
+      <div class="topics-grid">
+        <span class="topic-pill" style="background: var(--code-blue);">التسلسل والاتجاهات</span>
+        <span class="topic-pill" style="background: var(--code-pink);">الحلقات المتداخلة</span>
+        <span class="topic-pill" style="background: var(--code-cond);">الجمل الشرطية (إذا / طالما / وإلا)</span>
+        <span class="topic-pill" style="background: var(--code-func);">التوابع (Functions)</span>
+      </div>
+
+      <form id="startForm" novalidate>
+        <div class="input-group">
+          <label for="studentName">اسم الطالب الثلاثي <span class="req-star">*</span> (إجباري):</label>
+          <input type="text" id="studentName" placeholder="اكتب اسمك الكامل للبدء..." required autocomplete="off">
+          <div class="name-error-msg" id="nameErrorMsg">⚠️ يرجى كتابة اسم الطالب أولاً قبل بدء الاختبار.</div>
+        </div>
+
+        <button class="btn btn-orange" id="startBtn" type="submit">▶ ابدأ الاختبار الآن</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <section class="card hidden" id="quizScreen">
+    <div class="q-topbar">
+      <div class="q-topbar-right">
+        <span class="unit-tag" id="unitTag">الوحدة</span>
+        <span class="student-chip" id="studentChip">👤 الطالب</span>
+      </div>
+      <span class="q-counter" id="qCounter">السؤال 1 من 5 (علامتان)</span>
+    </div>
+
+    <div class="q-content">
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="workspace" id="qWorkspace"></div>
+      <div class="options-list" id="optionsList"></div>
+      <div class="feedback-box hidden" id="feedbackBox"></div>
+
+      <div class="q-actions">
+        <button class="btn btn-skip" id="skipBtn" type="button">⏭ تخطّي السؤال</button>
+        <button class="btn btn-teal hidden" id="nextBtn" type="button">السؤال التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULT SCREEN ===== -->
+  <section class="card hidden" id="resultScreen">
+    <div class="result-header">
+      <div class="school-pill">🏫 مدرسة بدر الدين الحسني</div>
+      <div class="result-student-name" id="resultStudentName">👤 الطالب: —</div>
+      <div class="score-ring">
+        <span class="score-label">علامتك</span>
+        <span class="big-num" id="finalScore">0 / 10</span>
+        <span class="sub-num" id="finalPercent">0%</span>
+      </div>
+      <h2 id="resultTitle">أحسنت!</h2>
+      <p id="resultSub"></p>
+    </div>
+
+    <div class="result-body">
+      <h3 style="margin-bottom: 12px; color: var(--code-purple-dark);">📋 ملخص إجاباتك:</h3>
+      <div id="reviewContainer"></div>
+
+      <div style="text-align: center; margin-top: 22px;">
+        <button class="btn btn-orange" id="restartBtn" type="button">🔄 إعادة الاختبار</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  مدرسة بدر الدين الحسني — اختبار الفهم البرمجي التفاعلي (Code.org Express Course 2022)
+</footer>
+
+<script>
+  // ===== Sound Synthesizer (Offline Web Audio API) =====
+  let soundEnabled = true;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'correct') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.09);
+        osc.frequency.setValueAtTime(783.99, now + 0.18);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.setValueAtTime(190, now + 0.12);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.29);
+      } else if (type === 'skip') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(380, now);
+        osc.frequency.setValueAtTime(320, now + 0.08);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      } else if (type === 'finish') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        osc.frequency.setValueAtTime(1046.5, now + 0.3);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.start(now);
+        osc.stop(now + 0.56);
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById('soundToggle').addEventListener('click', function () {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? '🔊 الصوت: يعمل' : '🔇 الصوت: صامت';
+  });
+
+  // ===== The 5 Logic Multiple-Choice Questions (2 points each = 10 total) =====
+  const POINTS_PER_QUESTION = 2;
+
+  const questions = [
+    {
+      unit: 'القسم 1: التسلسل والاتجاهات',
+      unitColor: 'var(--code-blue)',
+      prompt: 'تقف الشخصية في خانة «البداية» ويتجه السهم نحو اليمين كما في الشبكة. تتبّع الكود البرمجي خطوةً بخطوة، أين ستتوقف الشخصية عند انتهاء التنفيذ؟',
+      workspaceHTML: `
+        <div class="code-column" style="flex: 0 1 260px;">
+          <div class="code-label">مساحة العمل (اللبنات)</div>
+          <span class="blk blk-event">عند التشغيل</span>
+          <div class="blk-nest nest-event">
+            <span class="blk blk-action">تحرك للأمام</span>
+            <span class="blk blk-action">تحرك للأمام</span>
+            <span class="blk blk-action">استدر لليسار</span>
+            <span class="blk blk-action">تحرك للأمام</span>
+            <span class="blk blk-action">تحرك للأمام</span>
+            <span class="blk blk-action">استدر لليمين</span>
+            <span class="blk blk-action">تحرك للأمام</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <div style="font-size:0.84rem; font-weight:800; color:var(--code-purple);">خريطة الحركة</div>
+          <div class="map-grid">
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"><span class="target-dot dot-a">A</span></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"><span class="target-dot dot-b">B</span></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell"><span class="target-dot dot-c">C</span></div>
+            <div class="map-cell cell-start">
+              <span class="arrow">➜</span>
+              <span class="lbl">البداية</span>
+            </div>
+            <div class="map-cell"></div>
+            <div class="map-cell"></div>
+            <div class="map-cell cell-wall">جدار</div>
+          </div>
+        </div>
+      `,
+      options: [
+        'عند النقطة A',
+        'عند النقطة B',
+        'عند النقطة C',
+        'تصطدم بالجدار'
+      ],
+      correctIndex: 1,
+      explanation: 'تتحرك الشخصية خطوتين يميناً، ثم تستدير لليسار (فتصبح متجهة للأعلى) وتتحرك خطوتين للأعلى، ثم تستدير لليمين وتتحرك خطوة واحدة فتصل تماماً إلى النقطة B.'
+    },
+    {
+      unit: 'القسم 2: الحلقات المتداخلة',
+      unitColor: 'var(--code-pink)',
+      prompt: 'تأمّل الحلقة المتداخلة التالية. عند انتهاء البرنامج بالكامل، كم مرة ستنفّذ النحلة أمر «تحرك للأمام»، وكم مرة ستنفّذ أمر «اجمع الرحيق»؟',
+      workspaceHTML: `
+        <div class="code-column" style="max-width: 380px;">
+          <div class="code-label">كود النحلة</div>
+          <span class="blk blk-event">عند التشغيل</span>
+          <div class="blk-nest nest-event">
+            <span class="blk blk-loop">كرّر ( 3 ) مرات:</span>
+            <div class="blk-nest nest-loop">
+              <span class="blk blk-action">تحرك للأمام</span>
+              <span class="blk blk-loop">كرّر ( 4 ) مرات:</span>
+              <div class="blk-nest nest-loop">
+                <span class="blk blk-action">اجمع الرحيق</span>
+              </div>
+              <span class="blk blk-action">استدر لليمين</span>
+            </div>
+          </div>
+        </div>
+      `,
+      options: [
+        'تحرك للأمام: 3 مرات | اجمع الرحيق: 4 مرات',
+        'تحرك للأمام: 3 مرات | اجمع الرحيق: 12 مرة',
+        'تحرك للأمام: 7 مرات | اجمع الرحيق: 12 مرة',
+        'تحرك للأمام: 12 مرة | اجمع الرحيق: 12 مرة'
+      ],
+      correctIndex: 1,
+      explanation: 'أمر «تحرك للأمام» موجود داخل الحلقة الخارجية فقط فيُنفَّذ 3 مرات. أما «اجمع الرحيق» فموجود داخل الحلقة الداخلية (4 مرات) التي تتكرر 3 مرات، أي 3 × 4 = 12 مرة.'
+    },
+    {
+      unit: 'القسم 3: الشروط (إذا مقابل طالما)',
+      unitColor: 'var(--code-cond)',
+      prompt: 'تقف النحلة فوق زهرة غامضة مغطاة بغيمة، واكتشفنا لاحقاً أنها تحتوي على 4 حبات رحيق. ما الفرق بين نتيجة الكود (1) والكود (2)؟',
+      workspaceHTML: `
+        <div class="code-column">
+          <div class="code-label">الكود (1)</div>
+          <span class="blk blk-cond">إذا كان هناك رحيق &gt; 0 :</span>
+          <div class="blk-nest nest-cond">
+            <span class="blk blk-action">اجمع الرحيق</span>
+          </div>
+        </div>
+        <div class="code-column">
+          <div class="code-label">الكود (2)</div>
+          <span class="blk blk-cond">طالما هناك رحيق &gt; 0 :</span>
+          <div class="blk-nest nest-cond">
+            <span class="blk blk-action">اجمع الرحيق</span>
+          </div>
+        </div>
+      `,
+      options: [
+        'كلا الكودين سيجمعان الحبات الأربع بالكامل.',
+        'الكود (1) يجمع حبة واحدة فقط، والكود (2) يجمع الأربع كلها.',
+        'الكود (1) يجمع الأربع كلها، والكود (2) يجمع حبة واحدة فقط.',
+        'الكود (2) سيدخل في حلقة لا نهائية ولن يتوقف أبداً.'
+      ],
+      correctIndex: 1,
+      explanation: 'لبنة «إذا» تفحص الشرط مرة واحدة فقط فتجمع حبة رحيق واحدة وتتوقف؛ بينما «طالما» تكرر الجمع ما دام هناك رحيق متبقٍ حتى تجمع الحبات الأربع كاملة.'
+    },
+    {
+      unit: 'القسم 3: الشروط (إذا / وإلا)',
+      unitColor: 'var(--code-cond)',
+      prompt: 'أمام النحلة 4 مربعات بالترتيب الموضّح أدناه، وقام الطالب بتشغيل الكود المجاور. في أي مربع سيحدث خطأ برمجي؟',
+      workspaceHTML: `
+        <div style="width:100%;">
+          <div class="tile-strip">
+            <div class="tile-box t-start"><small>البداية</small>🐝 النحلة ←</div>
+            <div class="tile-box t-flower"><small>المربع 1</small>🌸 زهرة</div>
+            <div class="tile-box t-honey"><small>المربع 2</small>🍯 خلية عسل</div>
+            <div class="tile-box t-empty"><small>المربع 3</small>⬜ مربع فارغ</div>
+            <div class="tile-box t-flower"><small>المربع 4</small>🌸 زهرة</div>
+          </div>
+        </div>
+        <div class="code-column" style="max-width: 360px;">
+          <div class="code-label">الكود المُشغَّل</div>
+          <span class="blk blk-loop">كرّر ( 4 ) مرات:</span>
+          <div class="blk-nest nest-loop">
+            <span class="blk blk-action">تحرك للأمام</span>
+            <span class="blk blk-cond">إذا كان عند زهرة:</span>
+            <div class="blk-nest nest-cond">
+              <span class="blk blk-action">اجمع الرحيق</span>
+            </div>
+            <span class="blk blk-cond">وإلا:</span>
+            <div class="blk-nest nest-cond">
+              <span class="blk blk-action">اصنع العسل</span>
+            </div>
+          </div>
+        </div>
+      `,
+      options: [
+        'المربع 1 (لأنه لا توجد خلية عسل).',
+        'المربع 2 (لأن النحلة ستتجاوزه).',
+        'المربع 3 (لأنه ليس زهرة، فستحاول صنع العسل في مربع فارغ).',
+        'لن يحدث أي خطأ وسينجح البرنامج بالكامل.'
+      ],
+      correctIndex: 2,
+      explanation: 'جملة «وإلا» تُنفَّذ لكل ما هو ليس زهرة؛ وعندما تصل النحلة إلى المربع 3 (الفارغ) لن تجد زهرة، فتنتقل إلى «وإلا» وتحاول صنع العسل في مكان لا توجد فيه خلية!'
+    },
+    {
+      unit: 'القسم 4: التوابع (Functions)',
+      unitColor: 'var(--code-func)',
+      prompt: 'تتبّع استدعاء التابع «خطوة_آمنة» داخل الحلقة في الكود التالي. كم مرة سيتم تنفيذ أمر «تحرك للأمام» في البرنامج بالكامل؟',
+      workspaceHTML: `
+        <div class="code-column">
+          <div class="code-label">تعريف التابع</div>
+          <span class="blk blk-func-def">تعريف تابع: خطوة_آمنة</span>
+          <div class="blk-nest nest-func">
+            <span class="blk blk-action">تحرك للأمام</span>
+            <span class="blk blk-cond">إذا كان المسار مفتوحاً لليسار:</span>
+            <div class="blk-nest nest-cond">
+              <span class="blk blk-action">استدر لليسار</span>
+            </div>
+          </div>
+        </div>
+        <div class="code-column">
+          <div class="code-label">البرنامج الرئيسي</div>
+          <span class="blk blk-event">عند التشغيل</span>
+          <div class="blk-nest nest-event">
+            <span class="blk blk-loop">كرّر ( 2 ) مرات:</span>
+            <div class="blk-nest nest-loop">
+              <span class="blk blk-func-call">استدعاء: خطوة_آمنة</span>
+              <span class="blk blk-action">تحرك للأمام</span>
+            </div>
+          </div>
+        </div>
+      `,
+      options: [
+        'مرتان (2)',
+        '3 مرات',
+        '4 مرات',
+        '6 مرات'
+      ],
+      correctIndex: 2,
+      explanation: 'في كل دورة للحلقة: يُنفَّذ «تحرك للأمام» مرة واحدة عند استدعاء التابع «خطوة_آمنة»، ثم مرة ثانية مباشرة بعده داخل الحلقة (المجموع 2 في الدورة الواحدة). ومع تكرار الحلقة مرتين يصبح المجموع 2 × 2 = 4 مرات.'
+    }
+  ];
+
+  const arabicLetters = ['أ', 'ب', 'ج', 'د'];
+  let currentIdx = 0;
+  let correctCount = 0;
+  let answered = false;
+  let studentName = '';
+  let userAnswers = [];
+
+  // DOM Elements
+  const startScreen = document.getElementById('startScreen');
+  const quizScreen = document.getElementById('quizScreen');
+  const resultScreen = document.getElementById('resultScreen');
+  const startForm = document.getElementById('startForm');
+  const studentNameInput = document.getElementById('studentName');
+  const nameErrorMsg = document.getElementById('nameErrorMsg');
+  const studentChip = document.getElementById('studentChip');
+  const bubbles = document.querySelectorAll('.bubble');
+  const unitTag = document.getElementById('unitTag');
+  const qCounter = document.getElementById('qCounter');
+  const qPrompt = document.getElementById('qPrompt');
+  const qWorkspace = document.getElementById('qWorkspace');
+  const optionsList = document.getElementById('optionsList');
+  const feedbackBox = document.getElementById('feedbackBox');
+  const skipBtn = document.getElementById('skipBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  studentNameInput.addEventListener('input', () => {
+    if (studentNameInput.value.trim().length > 0) {
+      studentNameInput.classList.remove('input-error');
+      nameErrorMsg.classList.remove('visible');
+    }
+  });
+
+  startForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    startQuiz();
+  });
+
+  skipBtn.addEventListener('click', skipQuestion);
+  nextBtn.addEventListener('click', nextQuestion);
+  document.getElementById('restartBtn').addEventListener('click', resetQuiz);
+
+  function startQuiz() {
+    const enteredName = studentNameInput.value.trim();
+    if (!enteredName) {
+      studentNameInput.classList.add('input-error', 'shake');
+      nameErrorMsg.classList.add('visible');
+      studentNameInput.focus();
+      setTimeout(() => studentNameInput.classList.remove('shake'), 380);
+      return;
+    }
+
+    studentName = enteredName;
+    studentChip.textContent = `👤 ${studentName}`;
+    currentIdx = 0;
+    correctCount = 0;
+    userAnswers = [];
+    bubbles.forEach(b => b.className = 'bubble');
+    startScreen.classList.add('hidden');
+    resultScreen.classList.add('hidden');
+    quizScreen.classList.remove('hidden');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const q = questions[currentIdx];
+
+    bubbles.forEach((b, i) => {
+      b.classList.remove('active');
+      if (i === currentIdx) b.classList.add('active');
+    });
+
+    unitTag.textContent = q.unit;
+    unitTag.style.background = q.unitColor;
+    qCounter.textContent = `السؤال ${currentIdx + 1} من ${questions.length} (علامتان)`;
+    qPrompt.textContent = q.prompt;
+    qWorkspace.innerHTML = q.workspaceHTML;
+
+    optionsList.innerHTML = '';
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="opt-letter">${arabicLetters[idx]}</span><span>${optText}</span>`;
+      btn.addEventListener('click', () => handleAnswer(idx, btn));
+      optionsList.appendChild(btn);
+    });
+
+    feedbackBox.classList.add('hidden');
+    feedbackBox.className = 'feedback-box hidden';
+    skipBtn.classList.remove('hidden');
+    skipBtn.disabled = false;
+    nextBtn.classList.add('hidden');
+    nextBtn.textContent = currentIdx === questions.length - 1 ? 'عرض العلامة النهائية من 10 🏆' : 'السؤال التالي ←';
+  }
+
+  function handleAnswer(selectedIdx, clickedBtn) {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[currentIdx];
+    const isCorrect = selectedIdx === q.correctIndex;
+    const allBtns = optionsList.querySelectorAll('.option-btn');
+
+    allBtns.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === q.correctIndex) {
+        btn.classList.add('is-correct');
+      } else if (i === selectedIdx && !isCorrect) {
+        btn.classList.add('is-wrong');
+      }
+    });
+
+    const currentBubble = bubbles[currentIdx];
+    currentBubble.classList.remove('active');
+    currentBubble.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    if (isCorrect) {
+      correctCount++;
+      playTone('correct');
+      feedbackBox.className = 'feedback-box ok';
+      feedbackBox.innerHTML = `<span class="feedback-icon">✅</span><div><strong>إجابة صحيحة! (+2 علامة) أحسنت يا ${studentName}.</strong><br>${q.explanation}</div>`;
+    } else {
+      playTone('wrong');
+      feedbackBox.className = 'feedback-box err';
+      feedbackBox.innerHTML = `<span class="feedback-icon">💡</span><div><strong>إجابة غير دقيقة — الإجابة الصحيحة هي (${arabicLetters[q.correctIndex]}).</strong><br>${q.explanation}</div>`;
+    }
+
+    userAnswers.push({
+      qNum: currentIdx + 1,
+      unit: q.unit,
+      status: isCorrect ? 'correct' : 'wrong',
+      chosenText: q.options[selectedIdx],
+      correctText: q.options[q.correctIndex],
+      explanation: q.explanation
+    });
+
+    skipBtn.classList.add('hidden');
+    nextBtn.classList.remove('hidden');
+  }
+
+  function skipQuestion() {
+    if (answered) return;
+    answered = true;
+
+    const q = questions[currentIdx];
+    const currentBubble = bubbles[currentIdx];
+    currentBubble.classList.remove('active');
+    currentBubble.classList.add('skipped');
+
+    playTone('skip');
+
+    userAnswers.push({
+      qNum: currentIdx + 1,
+      unit: q.unit,
+      status: 'skipped',
+      chosenText: 'تم تخطّي السؤال دون إجابة',
+      correctText: q.options[q.correctIndex],
+      explanation: q.explanation
+    });
+
+    nextQuestion();
+  }
+
+  function nextQuestion() {
+    if (currentIdx < questions.length - 1) {
+      currentIdx++;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    quizScreen.classList.add('hidden');
+    resultScreen.classList.remove('hidden');
+    playTone('finish');
+
+    const totalMarks = questions.length * POINTS_PER_QUESTION; // 10
+    const earnedMarks = correctCount * POINTS_PER_QUESTION;    // 0, 2, 4, 6, 8, 10
+    const pct = Math.round((earnedMarks / totalMarks) * 100);
+    const skippedCount = userAnswers.filter(a => a.status === 'skipped').length;
+
+    document.getElementById('resultStudentName').textContent = `👤 الطالب: ${studentName}`;
+    document.getElementById('finalScore').textContent = `${earnedMarks} / ${totalMarks}`;
+    document.getElementById('finalPercent').textContent = `${pct}% (${correctCount} صحيحة${skippedCount ? ` • ${skippedCount} متخطّاة` : ''})`;
+
+    let title = '';
+    let sub = '';
+
+    if (earnedMarks === 10) {
+      title = `ممتاز يا ${studentName}! العلامة الكاملة (10 من 10) 🏆`;
+      sub = 'منطقك البرمجي رائع جداً، أنت تتقن التسلسل والحلقات والشروط والتوابع باحتراف!';
+    } else if (earnedMarks >= 6) {
+      title = `عمل رائع يا ${studentName}! علامتك ${earnedMarks} من 10 🌟`;
+      sub = 'فهمك للبرمجة قوي، راجع الملاحظات أسفله لتثبيت النقاط المتبقية.';
+    } else {
+      title = `بداية جيدة يا ${studentName}! علامتك ${earnedMarks} من 10 💪`;
+      sub = 'البرمجة تحتاج إلى تتبّع هادئ خطوة بخطوة. اقرأ الشرح أسفله وجرّب إعادة الاختبار.';
+    }
+
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultSub').textContent = sub;
+
+    const reviewContainer = document.getElementById('reviewContainer');
+    reviewContainer.innerHTML = '';
+    userAnswers.forEach(item => {
+      const div = document.createElement('div');
+      let cls = 'r-err';
+      let badge = '❌ (0)';
+      if (item.status === 'correct') {
+        cls = 'r-ok';
+        badge = '✅ (+2)';
+      } else if (item.status === 'skipped') {
+        cls = 'r-skip';
+        badge = '⏭ تم التخطّي (0)';
+      }
+
+      div.className = `review-item ${cls}`;
+      div.innerHTML = `
+        <div class="review-q">${badge} — السؤال ${item.qNum} (${item.unit})</div>
+        <div class="review-meta">
+          <strong>إجابتك:</strong> ${item.chosenText}
+          ${item.status === 'correct' ? '' : `<br><strong>الإجابة الصحيحة:</strong> ${item.correctText}`}
+          <br><strong>التفسير:</strong> ${item.explanation}
+        </div>
+      `;
+      reviewContainer.appendChild(div);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    resultScreen.classList.add('hidden');
+    startScreen.classList.remove('hidden');
+    bubbles.forEach(b => b.className = 'bubble');
+    studentNameInput.value = '';
+    studentNameInput.classList.remove('input-error');
+    nameErrorMsg.classList.remove('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
